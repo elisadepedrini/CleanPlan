@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
+import PuliziaForm from "@/components/PuliziaForm";
+import PuliziaRow from "@/components/PuliziaRow";
 
 type Appartamento = Tables<"appartamenti">;
 type Soggiorno = Tables<"soggiorni">;
@@ -53,12 +55,6 @@ function costruisciGriglia(cursore: Date) {
     cursoreGiorno.setDate(cursoreGiorno.getDate() + 1);
   }
   return giorni;
-}
-
-function tipoTesto(tipo: Pulizia["tipo"]) {
-  if (tipo === "checkout") return "Check-out";
-  if (tipo === "intermedia") return "Intermedia";
-  return "Extra";
 }
 
 export default function CalendarioPage() {
@@ -132,6 +128,45 @@ export default function CalendarioPage() {
     };
   }, [griglia]);
 
+  const [formPuliziaAperto, setFormPuliziaAperto] = useState(false);
+  const [formPuliziaOrigine, setFormPuliziaOrigine] = useState<"top" | "pannello">("top");
+  const [dataPuliziaDefault, setDataPuliziaDefault] = useState("");
+
+  // Chiude il form di nuova pulizia quando cambia il giorno selezionato (tocco
+  // su un altro giorno o cambio mese), per non lasciare aperto un form legato
+  // a una data non più visibile. Stesso pattern di cursorePrecedente sopra.
+  const [dataSelezionataPrecedente, setDataSelezionataPrecedente] = useState(dataSelezionata);
+  if (dataSelezionataPrecedente !== dataSelezionata) {
+    setDataSelezionataPrecedente(dataSelezionata);
+    setFormPuliziaAperto(false);
+  }
+
+  function apriNuovaPuliziaDaTop() {
+    setDataPuliziaDefault("");
+    setFormPuliziaOrigine("top");
+    setFormPuliziaAperto(true);
+  }
+
+  function apriNuovaPuliziaDaPannello() {
+    if (!dataSelezionata) return;
+    setDataPuliziaDefault(dataSelezionata);
+    setFormPuliziaOrigine("pannello");
+    setFormPuliziaAperto(true);
+  }
+
+  function chiudiFormPulizia() {
+    setFormPuliziaAperto(false);
+  }
+
+  function handlePuliziaSalvata(nuovaPulizia: Pulizia) {
+    setPulizie((prev) => [...prev, nuovaPulizia]);
+    chiudiFormPulizia();
+  }
+
+  function handlePuliziaAggiornata(pulizia: Pulizia) {
+    setPulizie((prev) => prev.map((p) => (p.id === pulizia.id ? pulizia : p)));
+  }
+
   const appartamentiPerId = useMemo(
     () => new Map(appartamenti.map((a) => [a.id, a])),
     [appartamenti],
@@ -176,6 +211,28 @@ export default function CalendarioPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-4 pb-24">
+      <div className="flex items-center justify-end gap-3">
+        {!(formPuliziaAperto && formPuliziaOrigine === "top") && (
+          <button
+            type="button"
+            onClick={apriNuovaPuliziaDaTop}
+            className="h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+          >
+            + Nuova pulizia
+          </button>
+        )}
+      </div>
+
+      {formPuliziaAperto && formPuliziaOrigine === "top" && (
+        <PuliziaForm
+          appartamenti={appartamentiAttivi}
+          dataDefault={dataPuliziaDefault}
+          appartamentoIdDefault={appartamentiAttivi[0]?.id ?? ""}
+          onSalvato={handlePuliziaSalvata}
+          onAnnulla={chiudiFormPulizia}
+        />
+      )}
+
       <div className="glass-card flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
           <button
@@ -271,38 +328,42 @@ export default function CalendarioPage() {
       <div className="glass-card flex flex-col gap-3 p-4">
         {dataSelezionata ? (
           <>
-            <h2 className="text-base font-semibold text-ink">{titoloGiorno}</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold text-ink">{titoloGiorno}</h2>
+              {!(formPuliziaAperto && formPuliziaOrigine === "pannello") && (
+                <button
+                  type="button"
+                  onClick={apriNuovaPuliziaDaPannello}
+                  className="h-10 shrink-0 rounded-xl border border-ink/15 bg-white/40 px-3 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+                >
+                  + Aggiungi pulizia
+                </button>
+              )}
+            </div>
+
+            {formPuliziaAperto && formPuliziaOrigine === "pannello" && (
+              <PuliziaForm
+                appartamenti={appartamentiAttivi}
+                dataDefault={dataPuliziaDefault}
+                appartamentoIdDefault={appartamentiAttivi[0]?.id ?? ""}
+                onSalvato={handlePuliziaSalvata}
+                onAnnulla={chiudiFormPulizia}
+              />
+            )}
+
             {pulizieGiorno.length === 0 ? (
               <p className="text-sm text-ink-soft">Nessuna pulizia · A casa</p>
             ) : (
               <div className="flex flex-col gap-3">
-                {pulizieGiorno.map((p) => {
-                  const appartamento = appartamentiPerId.get(p.appartamento_id);
-                  const soggiorno = p.soggiorno_id
-                    ? soggiorniPerId.get(p.soggiorno_id)
-                    : undefined;
-
-                  return (
-                    <div
-                      key={p.id}
-                      className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white/40 p-3"
-                    >
-                      <span
-                        className="mt-1 h-3 w-3 shrink-0 rounded-full border border-ink/10"
-                        style={{ backgroundColor: appartamento?.colore ?? "var(--accent)" }}
-                      />
-                      <div className="flex flex-col gap-0.5">
-                        <span className="text-base font-medium text-ink">
-                          {appartamento?.nome ?? "Appartamento eliminato"}
-                        </span>
-                        <span className="text-sm text-ink-soft">{tipoTesto(p.tipo)}</span>
-                        {soggiorno?.ospiti != null && (
-                          <span className="text-sm text-ink-soft">{soggiorno.ospiti} ospiti</span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+                {pulizieGiorno.map((p) => (
+                  <PuliziaRow
+                    key={p.id}
+                    pulizia={p}
+                    appartamento={appartamentiPerId.get(p.appartamento_id)}
+                    soggiorno={p.soggiorno_id ? soggiorniPerId.get(p.soggiorno_id) : undefined}
+                    onAggiornata={handlePuliziaAggiornata}
+                  />
+                ))}
               </div>
             )}
           </>
