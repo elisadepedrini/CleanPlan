@@ -16,6 +16,9 @@ export default function ProtectedLayout({
           <Link href="/appartamenti" className="text-sm font-medium text-ink-soft hover:text-ink">
             Appartamenti
           </Link>
+          <Link href="/soggiorni" className="text-sm font-medium text-ink-soft hover:text-ink">
+            Soggiorni
+          </Link>
         </div>
         <LogoutButton />
       </header>

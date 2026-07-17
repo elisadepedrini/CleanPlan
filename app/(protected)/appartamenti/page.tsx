@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
 import AppartamentoForm from "@/components/AppartamentoForm";
@@ -30,25 +31,30 @@ function AppartamentoCard({
 }) {
   return (
     <div className="glass-card flex flex-col gap-2 p-4">
-      <div className="flex items-center gap-3">
-        <span
-          className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
-          style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
-        />
-        <span className="flex-1 text-base font-medium text-ink">
-          {appartamento.nome}
-        </span>
-      </div>
+      <Link
+        href={`/appartamenti/${appartamento.id}`}
+        className="flex flex-col gap-2 transition-opacity hover:opacity-80"
+      >
+        <div className="flex items-center gap-3">
+          <span
+            className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
+            style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
+          />
+          <span className="flex-1 text-base font-medium text-ink">
+            {appartamento.nome}
+          </span>
+        </div>
 
-      {appartamento.indirizzo && (
-        <p className="text-sm text-ink-soft">{appartamento.indirizzo}</p>
-      )}
+        {appartamento.indirizzo && (
+          <p className="text-sm text-ink-soft">{appartamento.indirizzo}</p>
+        )}
 
-      <p className="text-sm text-ink-soft">{tariffaTesto(appartamento)}</p>
+        <p className="text-sm text-ink-soft">{tariffaTesto(appartamento)}</p>
 
-      {appartamento.note && (
-        <p className="text-sm text-ink-soft">{appartamento.note}</p>
-      )}
+        {appartamento.note && (
+          <p className="text-sm text-ink-soft">{appartamento.note}</p>
+        )}
+      </Link>
 
       <div className="mt-2 flex gap-3">
         <button
@@ -86,21 +92,23 @@ function AppartamentoArchiviatoCard({
 }) {
   return (
     <div className="glass-card flex flex-col gap-2 p-4 opacity-60">
-      <div className="flex items-center gap-3">
-        <span
-          className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
-          style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
-        />
-        <span className="flex-1 text-base font-medium text-ink-soft">
-          {appartamento.nome}
-        </span>
-      </div>
+      <Link href={`/appartamenti/${appartamento.id}`} className="flex flex-col gap-2">
+        <div className="flex items-center gap-3">
+          <span
+            className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
+            style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
+          />
+          <span className="flex-1 text-base font-medium text-ink-soft">
+            {appartamento.nome}
+          </span>
+        </div>
 
-      {appartamento.indirizzo && (
-        <p className="text-sm text-ink-soft">{appartamento.indirizzo}</p>
-      )}
+        {appartamento.indirizzo && (
+          <p className="text-sm text-ink-soft">{appartamento.indirizzo}</p>
+        )}
 
-      <p className="text-sm text-ink-soft">{tariffaTesto(appartamento)}</p>
+        <p className="text-sm text-ink-soft">{tariffaTesto(appartamento)}</p>
+      </Link>
 
       <button
         type="button"
