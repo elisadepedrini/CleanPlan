@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const VOCI = [
-  { href: "/", label: "Calendario", icona: "📅" },
-  { href: "/appartamenti", label: "Appartamenti", icona: "🏠" },
-  { href: "/soggiorni", label: "Soggiorni", icona: "🧳" },
-  { href: "/statistiche", label: "Statistiche", icona: "📊" },
+  { href: "/", label: "Calendario", icona: "bi-calendar" },
+  { href: "/appartamenti", label: "Appartamenti", icona: "bi-house" },
+  { href: "/soggiorni", label: "Soggiorni", icona: "bi-suitcase-lg" },
+  { href: "/statistiche", label: "Statistiche", icona: "bi-graph-up" },
 ];
 
 function eAttiva(pathname: string, href: string) {
@@ -32,7 +32,7 @@ export default function NavBar({ variant }: { variant: "desktop" | "mobile" }) {
                 attiva ? "bg-accent/15 text-accent-hover" : "text-ink-soft hover:text-ink",
               ].join(" ")}
             >
-              <span aria-hidden="true">{voce.icona}</span>
+              <i className={`bi ${voce.icona} text-base`} aria-hidden="true" />
               {voce.label}
             </Link>
           );
@@ -55,9 +55,7 @@ export default function NavBar({ variant }: { variant: "desktop" | "mobile" }) {
               attiva ? "text-accent-hover" : "text-ink-soft",
             ].join(" ")}
           >
-            <span className="text-xl leading-none" aria-hidden="true">
-              {voce.icona}
-            </span>
+            <i className={`bi ${voce.icona} text-xl leading-none`} aria-hidden="true" />
             {voce.label}
           </Link>
         );
