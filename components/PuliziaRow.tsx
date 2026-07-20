@@ -98,6 +98,7 @@ export default function PuliziaRow({
               value={ore}
               onChange={(e) => setOre(e.target.value)}
               onBlur={salvaOre}
+              onWheel={(e) => e.currentTarget.blur()}
               className="h-10 w-20 rounded-lg border border-ink/15 bg-white/70 px-2 text-center text-sm text-ink focus:border-accent focus:outline-none"
             />
           </label>

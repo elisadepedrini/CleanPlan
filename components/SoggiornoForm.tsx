@@ -222,6 +222,7 @@ export default function SoggiornoForm({
           inputMode="numeric"
           value={ospiti}
           onChange={(e) => setOspiti(e.target.value)}
+          onWheel={(e) => e.currentTarget.blur()}
           className={inputClass}
         />
       </Campo>

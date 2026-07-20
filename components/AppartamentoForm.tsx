@@ -41,7 +41,6 @@ export default function AppartamentoForm({
   const [inverno, setInverno] = useState(appartamento?.inverno ?? false);
   const [estate, setEstate] = useState(appartamento?.estate ?? false);
   const [indirizzo, setIndirizzo] = useState(appartamento?.indirizzo ?? "");
-  const [colore, setColore] = useState(appartamento?.colore ?? "#a78bfa");
   const [tariffaOraria, setTariffaOraria] = useState(
     appartamento?.tariffa_oraria != null ? String(appartamento.tariffa_oraria) : "",
   );
@@ -71,7 +70,6 @@ export default function AppartamentoForm({
       inverno,
       estate,
       indirizzo: indirizzo.trim() || null,
-      colore: colore || null,
       tariffa_oraria: tariffaOraria ? Number(tariffaOraria) : null,
       prezzo_a_pulizia: prezzoAPulizia ? Number(prezzoAPulizia) : null,
       note: note.trim() || null,
@@ -137,16 +135,6 @@ export default function AppartamentoForm({
         />
       </Campo>
 
-      <Campo label="Colore" htmlFor="colore">
-        <input
-          id="colore"
-          type="color"
-          value={colore}
-          onChange={(e) => setColore(e.target.value)}
-          className="h-14 w-full cursor-pointer rounded-xl border border-ink/15 bg-white/70 p-1"
-        />
-      </Campo>
-
       <Campo label="Tariffa oraria (CHF)" htmlFor="tariffa">
         <input
           id="tariffa"
@@ -156,6 +144,7 @@ export default function AppartamentoForm({
           inputMode="decimal"
           value={tariffaOraria}
           onChange={(e) => setTariffaOraria(e.target.value)}
+          onWheel={(e) => e.currentTarget.blur()}
           className={inputClass}
         />
       </Campo>
@@ -169,6 +158,7 @@ export default function AppartamentoForm({
           inputMode="decimal"
           value={prezzoAPulizia}
           onChange={(e) => setPrezzoAPulizia(e.target.value)}
+          onWheel={(e) => e.currentTarget.blur()}
           className={inputClass}
         />
       </Campo>

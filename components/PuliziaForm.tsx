@@ -164,6 +164,7 @@ export default function PuliziaForm({
           inputMode="decimal"
           value={ore}
           onChange={(e) => setOre(e.target.value)}
+          onWheel={(e) => e.currentTarget.blur()}
           className={inputClass}
         />
       </Campo>
