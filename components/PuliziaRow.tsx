@@ -67,10 +67,6 @@ export default function PuliziaRow({
 
   return (
     <div className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white/40 p-3">
-      <span
-        className="mt-1 h-3 w-3 shrink-0 rounded-full border border-ink/10"
-        style={{ backgroundColor: appartamento?.colore ?? "var(--accent)" }}
-      />
       <div className="flex flex-1 flex-col gap-2">
         <div className="flex flex-col gap-0.5">
           <span className="text-base font-medium text-ink">

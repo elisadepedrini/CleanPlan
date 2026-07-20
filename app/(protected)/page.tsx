@@ -266,13 +266,9 @@ export default function CalendarioPage() {
             const inMese = giorno.getMonth() === cursore.getMonth();
             const pulizieDelGiorno = pulizePerData.get(iso) ?? [];
 
-            const colori: string[] = [];
-            const vistiId = new Set<string>();
-            for (const p of pulizieDelGiorno) {
-              if (vistiId.has(p.appartamento_id)) continue;
-              vistiId.add(p.appartamento_id);
-              colori.push(appartamentiPerId.get(p.appartamento_id)?.colore ?? "var(--accent)");
-            }
+            const nomiDelGiorno = pulizieDelGiorno.map(
+              (p) => appartamentiPerId.get(p.appartamento_id)?.nome ?? "",
+            );
 
             const eOggi = iso === oggiIso;
             const eSelezionato = iso === dataSelezionata;
@@ -284,22 +280,25 @@ export default function CalendarioPage() {
                 onClick={() => setDataSelezionata(iso)}
                 aria-current={eOggi ? "date" : undefined}
                 className={[
-                  "relative flex aspect-square flex-col items-center justify-center gap-1 rounded-xl text-sm font-medium transition-colors",
+                  "flex min-h-[3.5rem] flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-sm font-medium transition-colors",
                   eSelezionato ? "bg-accent/20" : "bg-white/30 hover:bg-white/50",
                   eOggi ? "border-2 border-accent" : "border border-transparent",
                   inMese ? "text-ink" : "text-ink-soft/40",
                 ].join(" ")}
               >
                 <span>{giorno.getDate()}</span>
-                <span className="flex h-1.5 items-center gap-0.5">
-                  {colori.slice(0, 4).map((colore, i) => (
-                    <span
-                      key={i}
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: colore }}
-                    />
-                  ))}
-                </span>
+                {nomiDelGiorno.length > 0 && (
+                  <span className="flex w-full flex-col gap-0.5">
+                    {nomiDelGiorno.map((nome, i) => (
+                      <span
+                        key={i}
+                        className="w-full truncate text-center text-[10px] font-normal leading-tight"
+                      >
+                        {nome}
+                      </span>
+                    ))}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -314,10 +313,6 @@ export default function CalendarioPage() {
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {appartamentiAttivi.map((a) => (
               <div key={a.id} className="flex items-center gap-2">
-                <span
-                  className="h-3 w-3 shrink-0 rounded-full border border-ink/10"
-                  style={{ backgroundColor: a.colore ?? "var(--accent)" }}
-                />
                 <span className="text-sm text-ink-soft">{a.nome}</span>
               </div>
             ))}

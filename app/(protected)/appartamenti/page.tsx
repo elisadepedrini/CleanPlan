@@ -36,10 +36,6 @@ function AppartamentoCard({
         className="flex flex-col gap-2 transition-opacity hover:opacity-80"
       >
         <div className="flex items-center gap-3">
-          <span
-            className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
-            style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
-          />
           <span className="flex-1 text-base font-medium text-ink">
             {appartamento.nome}
           </span>
