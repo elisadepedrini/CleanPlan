@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
-import PuliziaForm from "@/components/PuliziaForm";
+import PuliziaForm, { type FormModalHandle } from "@/components/PuliziaForm";
 import PuliziaRow from "@/components/PuliziaRow";
+import Modal from "@/components/Modal";
 
 type Appartamento = Tables<"appartamenti">;
 type Soggiorno = Tables<"soggiorni">;
@@ -131,6 +132,7 @@ export default function CalendarioPage() {
   const [formPuliziaAperto, setFormPuliziaAperto] = useState(false);
   const [formPuliziaOrigine, setFormPuliziaOrigine] = useState<"top" | "pannello">("top");
   const [dataPuliziaDefault, setDataPuliziaDefault] = useState("");
+  const puliziaFormRef = useRef<FormModalHandle>(null);
 
   // Chiude il form di nuova pulizia quando cambia il giorno selezionato (tocco
   // su un altro giorno o cambio mese), per non lasciare aperto un form legato
@@ -223,14 +225,17 @@ export default function CalendarioPage() {
         )}
       </div>
 
-      {formPuliziaAperto && formPuliziaOrigine === "top" && (
-        <PuliziaForm
-          appartamenti={appartamentiAttivi}
-          dataDefault={dataPuliziaDefault}
-          appartamentoIdDefault={appartamentiAttivi[0]?.id ?? ""}
-          onSalvato={handlePuliziaSalvata}
-          onAnnulla={chiudiFormPulizia}
-        />
+      {formPuliziaAperto && (
+        <Modal onOverlayClick={() => puliziaFormRef.current?.richiediChiusura()}>
+          <PuliziaForm
+            ref={puliziaFormRef}
+            appartamenti={appartamentiAttivi}
+            dataDefault={dataPuliziaDefault}
+            appartamentoIdDefault={appartamentiAttivi[0]?.id ?? ""}
+            onSalvato={handlePuliziaSalvata}
+            onAnnulla={chiudiFormPulizia}
+          />
+        </Modal>
       )}
 
       <div className="glass-card flex flex-col gap-3 p-4">
@@ -335,16 +340,6 @@ export default function CalendarioPage() {
                 </button>
               )}
             </div>
-
-            {formPuliziaAperto && formPuliziaOrigine === "pannello" && (
-              <PuliziaForm
-                appartamenti={appartamentiAttivi}
-                dataDefault={dataPuliziaDefault}
-                appartamentoIdDefault={appartamentiAttivi[0]?.id ?? ""}
-                onSalvato={handlePuliziaSalvata}
-                onAnnulla={chiudiFormPulizia}
-              />
-            )}
 
             {pulizieGiorno.length === 0 ? (
               <p className="text-sm text-ink-soft">Nessuna pulizia · A casa</p>
