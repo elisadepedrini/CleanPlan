@@ -35,10 +35,6 @@ function SoggiornoRiga({
       className="glass-card flex flex-col gap-2 p-4 transition-opacity hover:opacity-80"
     >
       <div className="flex items-center gap-2">
-        <span
-          className="h-3 w-3 shrink-0 rounded-full border border-ink/10"
-          style={{ backgroundColor: appartamento?.colore ?? "var(--accent)" }}
-        />
         <span className="text-sm font-medium text-ink-soft">
           {appartamento?.nome ?? "Appartamento eliminato"}
         </span>
@@ -113,7 +109,7 @@ export default function SoggiorniPage() {
           <button
             type="button"
             onClick={() => setFormAperto(true)}
-            className="h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="h-12 shrink-0 rounded-xl bg-accent-gold px-4 text-sm font-medium text-ink transition-colors hover:bg-accent-gold-hover"
           >
             + Nuovo soggiorno
           </button>

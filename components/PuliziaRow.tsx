@@ -106,7 +106,7 @@ export default function PuliziaRow({
             className={[
               "flex h-10 flex-1 items-center justify-center rounded-lg text-sm font-medium transition-colors disabled:opacity-60",
               pulizia.fatto
-                ? "bg-accent text-white"
+                ? "bg-accent-gold text-ink"
                 : "border border-ink/15 bg-white/40 text-ink-soft",
             ].join(" ")}
           >

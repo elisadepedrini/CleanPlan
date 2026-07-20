@@ -186,7 +186,7 @@ export default function AppartamentoForm({
         <button
           type="submit"
           disabled={salvataggio}
-          className="h-12 flex-1 rounded-xl bg-accent text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+          className="h-12 flex-1 rounded-xl bg-accent-gold text-sm font-medium text-ink transition-colors hover:bg-accent-gold-hover disabled:opacity-60"
         >
           {salvataggio ? "Salvataggio..." : "Salva"}
         </button>

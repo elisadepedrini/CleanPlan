@@ -2,30 +2,32 @@
 
 :root {
   --bg: #f8f5fc;
-  --halo-lilac: #ece4f5;
-  --halo-pink: #f5e8f0;
+  --halo-lilac: #e4d5f5;
+  --halo-gold: #f5e6c8;
 
-  --accent: #a78bfa;
-  --accent-hover: #8b7bc7;
-  --accent-pink: #e8a5c8;
+  --accent: #9b7ed6;
+  --accent-hover: #7c5fc0;
+  --accent-gold: #e0a93e;
+  --accent-gold-hover: #c89228;
 
-  --ink: #3d2e5a;
-  --ink-soft: #8579a3;
+  --ink: #3a2e52;
+  --ink-soft: #7a6e92;
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-blur: 12px;
-  --glass-radius: 16px;
-  --glass-shadow: 0 8px 32px rgba(61, 46, 90, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-blur: 20px;
+  --glass-radius: 20px;
+  --glass-shadow: 0 8px 32px rgba(60, 40, 90, 0.12);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-halo-lilac: var(--halo-lilac);
-  --color-halo-pink: var(--halo-pink);
+  --color-halo-gold: var(--halo-gold);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-pink: var(--accent-pink);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-hover: var(--accent-gold-hover);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --font-sans: var(--font-geist-sans);
@@ -41,7 +43,8 @@ body {
 
 /* Aloni di sfondo fissi: non scorrono col contenuto (background-attachment:
    fixed non e' affidabile su mobile Safari, per questo si usa uno pseudo-
-   elemento posizionato fixed dietro a tutto). */
+   elemento posizionato fixed dietro a tutto). Lilla in alto, dorato in basso,
+   per far risaltare il blur del vetro sopra. */
 body::before {
   content: "";
   position: fixed;
@@ -49,14 +52,15 @@ body::before {
   z-index: -1;
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 0% 0%, var(--halo-lilac) 0%, transparent 55%),
-    radial-gradient(circle at 100% 100%, var(--halo-pink) 0%, transparent 55%);
+    radial-gradient(circle at 50% 0%, var(--halo-lilac) 0%, transparent 55%),
+    radial-gradient(circle at 50% 100%, var(--halo-gold) 0%, transparent 55%);
   background-repeat: no-repeat;
 }
 
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius);
   box-shadow: var(--glass-shadow);

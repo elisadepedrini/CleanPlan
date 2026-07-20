@@ -216,7 +216,7 @@ export default function CalendarioPage() {
           <button
             type="button"
             onClick={apriNuovaPuliziaDaTop}
-            className="h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="h-12 shrink-0 rounded-xl bg-accent-gold px-4 text-sm font-medium text-ink transition-colors hover:bg-accent-gold-hover"
           >
             + Nuova pulizia
           </button>
@@ -282,7 +282,7 @@ export default function CalendarioPage() {
                 className={[
                   "flex min-h-[3.5rem] flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-sm font-medium transition-colors",
                   eSelezionato ? "bg-accent/20" : "bg-white/30 hover:bg-white/50",
-                  eOggi ? "border-2 border-accent" : "border border-transparent",
+                  eOggi ? "border-2 border-accent-gold" : "border border-transparent",
                   inMese ? "text-ink" : "text-ink-soft/40",
                 ].join(" ")}
               >
@@ -329,7 +329,7 @@ export default function CalendarioPage() {
                 <button
                   type="button"
                   onClick={apriNuovaPuliziaDaPannello}
-                  className="h-10 shrink-0 rounded-xl border border-ink/15 bg-white/40 px-3 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+                  className="h-10 shrink-0 rounded-xl bg-accent-gold px-3 text-sm font-medium text-ink transition-colors hover:bg-accent-gold-hover"
                 >
                   + Aggiungi pulizia
                 </button>

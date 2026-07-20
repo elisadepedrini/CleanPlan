@@ -76,7 +76,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={caricamento}
-            className="mt-2 h-14 rounded-xl bg-accent text-base font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-60"
+            className="mt-2 h-14 rounded-xl bg-accent-gold text-base font-medium text-ink transition-colors hover:bg-accent-gold-hover disabled:opacity-60"
           >
             {caricamento ? "Accesso in corso..." : "Accedi"}
           </button>

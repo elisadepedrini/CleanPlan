@@ -244,7 +244,7 @@ export default function AppartamentiPage() {
           <button
             type="button"
             onClick={apriNuovo}
-            className="h-12 shrink-0 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+            className="h-12 shrink-0 rounded-xl bg-accent-gold px-4 text-sm font-medium text-ink transition-colors hover:bg-accent-gold-hover"
           >
             + Nuovo appartamento
           </button>
