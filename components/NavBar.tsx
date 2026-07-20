@@ -19,7 +19,7 @@ export default function NavBar({ variant }: { variant: "desktop" | "mobile" }) {
 
   if (variant === "desktop") {
     return (
-      <nav className="hidden items-center gap-1 sm:flex">
+      <nav className="hidden items-center gap-8 sm:flex">
         {VOCI.map((voce) => {
           const attiva = eAttiva(pathname, voce.href);
           return (
@@ -42,7 +42,7 @@ export default function NavBar({ variant }: { variant: "desktop" | "mobile" }) {
   }
 
   return (
-    <nav className="glass-card fixed inset-x-3 bottom-3 z-40 flex h-16 items-center justify-around sm:hidden">
+    <nav className="glass-nav fixed inset-x-0 bottom-0 z-40 flex h-16 items-center justify-around sm:hidden">
       {VOCI.map((voce) => {
         const attiva = eAttiva(pathname, voce.href);
         return (

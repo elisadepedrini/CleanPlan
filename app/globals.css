@@ -59,9 +59,20 @@ body::before {
 
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius);
   box-shadow: var(--glass-shadow);
+}
+
+/* Vetro piu' coprente della bottom nav mobile: le voci devono restare
+   leggibili sopra qualsiasi contenuto scrolli dietro, quindi uno sfondo piu'
+   opaco della .glass-card normale. Solo per la barra, non per le altre card. */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 -4px 20px rgba(60, 40, 90, 0.1);
 }
