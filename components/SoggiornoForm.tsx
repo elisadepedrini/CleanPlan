@@ -57,12 +57,12 @@ export default function SoggiornoForm({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!checkIn || !checkOut) {
-      setErrore("Inserisci check-in e check-out.");
+    if (!checkOut) {
+      setErrore("Inserisci il check-out.");
       return;
     }
 
-    if (checkOut < checkIn) {
+    if (checkIn && checkOut < checkIn) {
       setErrore("Il check-out deve essere uguale o successivo al check-in.");
       return;
     }
@@ -73,13 +73,15 @@ export default function SoggiornoForm({
     const supabase = createClient();
 
     // Sovrapposizione tra intervalli [check_in, check_out): due soggiorni che
-    // condividono solo il giorno di confine non contano come sovrapposti.
+    // condividono solo il giorno di confine non contano come sovrapposti. Se il
+    // check_in non è impostato, il soggiorno è un punto sul check_out: si usa
+    // quello per entrambi i lati del confronto.
     let controlloSovrapposizione = supabase
       .from("soggiorni")
       .select("id")
       .eq("appartamento_id", appartamentoId)
       .lt("check_in", checkOut)
-      .gt("check_out", checkIn);
+      .gt("check_out", checkIn || checkOut);
 
     if (soggiorno) {
       controlloSovrapposizione = controlloSovrapposizione.neq("id", soggiorno.id);
@@ -106,7 +108,7 @@ export default function SoggiornoForm({
 
     const valori = {
       appartamento_id: appartamentoId,
-      check_in: checkIn,
+      check_in: checkIn || null,
       check_out: checkOut,
       ospiti: ospiti ? Number(ospiti) : null,
       note: note.trim() || null,
@@ -190,11 +192,10 @@ export default function SoggiornoForm({
         </select>
       </Campo>
 
-      <Campo label="Check-in" htmlFor="check_in">
+      <Campo label="Check-in (opzionale)" htmlFor="check_in">
         <input
           id="check_in"
           type="date"
-          required
           value={checkIn}
           onChange={(e) => setCheckIn(e.target.value)}
           className={inputClass}

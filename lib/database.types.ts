@@ -55,7 +55,7 @@ export interface Database {
         Row: {
           id: string;
           appartamento_id: string;
-          check_in: string;
+          check_in: string | null;
           check_out: string;
           ospiti: number | null;
           note: string | null;
@@ -66,7 +66,7 @@ export interface Database {
         Insert: {
           id?: string;
           appartamento_id: string;
-          check_in: string;
+          check_in?: string | null;
           check_out: string;
           ospiti?: number | null;
           note?: string | null;
@@ -77,7 +77,7 @@ export interface Database {
         Update: {
           id?: string;
           appartamento_id?: string;
-          check_in?: string;
+          check_in?: string | null;
           check_out?: string;
           ospiti?: number | null;
           note?: string | null;

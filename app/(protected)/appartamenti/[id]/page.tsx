@@ -44,7 +44,9 @@ function SoggiornoRow({
   return (
     <div className="glass-card flex flex-col gap-2 p-4">
       <span className="text-base font-medium text-ink">
-        {formatDataIt(soggiorno.check_in)} → {formatDataIt(soggiorno.check_out)}
+        {soggiorno.check_in
+          ? `${formatDataIt(soggiorno.check_in)} → ${formatDataIt(soggiorno.check_out)}`
+          : `Check-in non indicato → ${formatDataIt(soggiorno.check_out)}`}
       </span>
 
       <p className="text-sm text-ink-soft">

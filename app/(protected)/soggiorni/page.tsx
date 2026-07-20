@@ -45,7 +45,9 @@ function SoggiornoRiga({
       </div>
 
       <span className="text-base font-medium text-ink">
-        {formatDataIt(soggiorno.check_in)} → {formatDataIt(soggiorno.check_out)}
+        {soggiorno.check_in
+          ? `${formatDataIt(soggiorno.check_in)} → ${formatDataIt(soggiorno.check_out)}`
+          : `Check-in non indicato → ${formatDataIt(soggiorno.check_out)}`}
       </span>
 
       <p className="text-sm text-ink-soft">
@@ -98,10 +100,10 @@ export default function SoggiorniPage() {
   const oggi = oggiIso();
   const prossimi = [...soggiorni]
     .filter((s) => s.check_out >= oggi)
-    .sort((a, b) => a.check_in.localeCompare(b.check_in));
+    .sort((a, b) => (a.check_in ?? a.check_out).localeCompare(b.check_in ?? b.check_out));
   const passati = [...soggiorni]
     .filter((s) => s.check_out < oggi)
-    .sort((a, b) => b.check_in.localeCompare(a.check_in));
+    .sort((a, b) => (b.check_in ?? b.check_out).localeCompare(a.check_in ?? a.check_out));
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-4 pb-24">
