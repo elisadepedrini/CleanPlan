@@ -90,7 +90,7 @@ function GraficoBarre({
               <Bar
                 dataKey="previsione"
                 name="Previsione"
-                fill="var(--accent-pink)"
+                fill="var(--accent-gold)"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
@@ -205,13 +205,6 @@ export default function StatistichePage() {
       {errore && <p className="text-sm text-red-600">{errore}</p>}
 
       <GraficoBarre
-        titolo="Ore per mese"
-        dati={datiOre}
-        formattaValore={(v) => `${formattaNumero(v)} h`}
-        caricamento={caricamento}
-      />
-
-      <GraficoBarre
         titolo="Numero di pulizie per mese"
         dati={datiNumero}
         formattaValore={(v) => formattaNumero(v)}
@@ -224,6 +217,14 @@ export default function StatistichePage() {
         formattaValore={(v) => `CHF ${formattaNumero(v)}`}
         caricamento={caricamento}
       />
+
+       <GraficoBarre
+        titolo="Ore per mese"
+        dati={datiOre}
+        formattaValore={(v) => `${formattaNumero(v)} h`}
+        caricamento={caricamento}
+      />
+      
     </div>
   );
 }
