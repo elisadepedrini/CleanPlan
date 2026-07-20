@@ -1,10 +1,11 @@
 "use client";
 
-import { use, useCallback, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
-import SoggiornoForm from "@/components/SoggiornoForm";
+import SoggiornoForm, { type FormModalHandle } from "@/components/SoggiornoForm";
+import Modal from "@/components/Modal";
 
 type Appartamento = Tables<"appartamenti">;
 type Soggiorno = Tables<"soggiorni">;
@@ -89,6 +90,7 @@ export default function AppartamentoDettaglioPage({
   const [errore, setErrore] = useState<string | null>(null);
   const [formAperto, setFormAperto] = useState(false);
   const [inModifica, setInModifica] = useState<Soggiorno | null>(null);
+  const formRef = useRef<FormModalHandle>(null);
 
   const carica = useCallback(async () => {
     const supabase = createClient();
@@ -202,13 +204,16 @@ export default function AppartamentoDettaglioPage({
           </div>
 
           {formAperto && (
-            <SoggiornoForm
-              soggiorno={inModifica}
-              appartamenti={opzioniAppartamenti}
-              appartamentoIdDefault={id}
-              onSalvato={handleSalvato}
-              onAnnulla={chiudiForm}
-            />
+            <Modal onOverlayClick={() => formRef.current?.richiediChiusura()}>
+              <SoggiornoForm
+                ref={formRef}
+                soggiorno={inModifica}
+                appartamenti={opzioniAppartamenti}
+                appartamentoIdDefault={id}
+                onSalvato={handleSalvato}
+                onAnnulla={chiudiForm}
+              />
+            </Modal>
           )}
 
           {soggiorni.length === 0 ? (

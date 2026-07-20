@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
-import AppartamentoForm from "@/components/AppartamentoForm";
+import AppartamentoForm, { type FormModalHandle } from "@/components/AppartamentoForm";
+import Modal from "@/components/Modal";
 
 type Appartamento = Tables<"appartamenti">;
 
@@ -161,6 +162,7 @@ export default function AppartamentiPage() {
   const [formAperto, setFormAperto] = useState(false);
   const [inModifica, setInModifica] = useState<Appartamento | null>(null);
   const [mostraArchiviati, setMostraArchiviati] = useState(false);
+  const formRef = useRef<FormModalHandle>(null);
 
   const carica = useCallback(async () => {
     const supabase = createClient();
@@ -252,11 +254,14 @@ export default function AppartamentiPage() {
       </div>
 
       {formAperto && (
-        <AppartamentoForm
-          appartamento={inModifica}
-          onSalvato={handleSalvato}
-          onAnnulla={chiudiForm}
-        />
+        <Modal onOverlayClick={() => formRef.current?.richiediChiusura()}>
+          <AppartamentoForm
+            ref={formRef}
+            appartamento={inModifica}
+            onSalvato={handleSalvato}
+            onAnnulla={chiudiForm}
+          />
+        </Modal>
       )}
 
       {caricamento ? (

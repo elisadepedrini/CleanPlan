@@ -1,11 +1,20 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
 
 type Appartamento = Tables<"appartamenti">;
 type Soggiorno = Tables<"soggiorni">;
+
+export type FormModalHandle = { richiediChiusura: () => void };
 
 const inputClass =
   "h-12 rounded-xl border border-ink/15 bg-white/70 px-4 text-base text-ink focus:border-accent focus:outline-none";
@@ -29,19 +38,19 @@ function Campo({
   );
 }
 
-export default function SoggiornoForm({
-  soggiorno,
-  appartamenti,
-  appartamentoIdDefault,
-  onSalvato,
-  onAnnulla,
-}: {
-  soggiorno: Soggiorno | null;
-  appartamenti: Appartamento[];
-  appartamentoIdDefault: string;
-  onSalvato: () => void;
-  onAnnulla: () => void;
-}) {
+const SoggiornoForm = forwardRef<
+  FormModalHandle,
+  {
+    soggiorno: Soggiorno | null;
+    appartamenti: Appartamento[];
+    appartamentoIdDefault: string;
+    onSalvato: () => void;
+    onAnnulla: () => void;
+  }
+>(function SoggiornoForm(
+  { soggiorno, appartamenti, appartamentoIdDefault, onSalvato, onAnnulla },
+  ref,
+) {
   const [appartamentoId, setAppartamentoId] = useState(
     soggiorno?.appartamento_id ?? appartamentoIdDefault,
   );
@@ -53,6 +62,32 @@ export default function SoggiornoForm({
   const [note, setNote] = useState(soggiorno?.note ?? "");
   const [errore, setErrore] = useState<string | null>(null);
   const [salvataggio, setSalvataggio] = useState(false);
+
+  const valoriIniziali = useRef({
+    appartamentoId: soggiorno?.appartamento_id ?? appartamentoIdDefault,
+    checkIn: soggiorno?.check_in ?? "",
+    checkOut: soggiorno?.check_out ?? "",
+    ospiti: soggiorno?.ospiti != null ? String(soggiorno.ospiti) : "",
+    note: soggiorno?.note ?? "",
+  }).current;
+
+  function modificato() {
+    return (
+      appartamentoId !== valoriIniziali.appartamentoId ||
+      checkIn !== valoriIniziali.checkIn ||
+      checkOut !== valoriIniziali.checkOut ||
+      ospiti !== valoriIniziali.ospiti ||
+      note !== valoriIniziali.note
+    );
+  }
+
+  function richiediChiusura() {
+    if (!modificato() || window.confirm("Hai delle modifiche non salvate. Vuoi chiudere senza salvare?")) {
+      onAnnulla();
+    }
+  }
+
+  useImperativeHandle(ref, () => ({ richiediChiusura }));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -172,10 +207,23 @@ export default function SoggiornoForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card flex flex-col gap-4 p-4">
-      <h2 className="text-base font-semibold text-ink">
-        {soggiorno ? "Modifica soggiorno" : "Nuovo soggiorno"}
-      </h2>
+    <form
+      onSubmit={handleSubmit}
+      className="glass-card flex max-h-[85vh] flex-col gap-4 overflow-y-auto p-4"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-ink">
+          {soggiorno ? "Modifica soggiorno" : "Nuovo soggiorno"}
+        </h2>
+        <button
+          type="button"
+          onClick={richiediChiusura}
+          aria-label="Chiudi"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-ink-soft transition-colors hover:bg-white/50 hover:text-ink"
+        >
+          ✕
+        </button>
+      </div>
 
       <Campo label="Appartamento" htmlFor="appartamento">
         <select
@@ -243,7 +291,7 @@ export default function SoggiornoForm({
       <div className="flex gap-3">
         <button
           type="button"
-          onClick={onAnnulla}
+          onClick={richiediChiusura}
           className="h-12 flex-1 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Annulla
@@ -258,4 +306,6 @@ export default function SoggiornoForm({
       </div>
     </form>
   );
-}
+});
+
+export default SoggiornoForm;

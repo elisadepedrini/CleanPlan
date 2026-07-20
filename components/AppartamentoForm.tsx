@@ -1,10 +1,19 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  forwardRef,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/lib/database.types";
 
 type Appartamento = Tables<"appartamenti">;
+
+export type FormModalHandle = { richiediChiusura: () => void };
 
 const inputClass =
   "h-12 rounded-xl border border-ink/15 bg-white/70 px-4 text-base text-ink focus:border-accent focus:outline-none";
@@ -28,15 +37,14 @@ function Campo({
   );
 }
 
-export default function AppartamentoForm({
-  appartamento,
-  onSalvato,
-  onAnnulla,
-}: {
-  appartamento: Appartamento | null;
-  onSalvato: () => void;
-  onAnnulla: () => void;
-}) {
+const AppartamentoForm = forwardRef<
+  FormModalHandle,
+  {
+    appartamento: Appartamento | null;
+    onSalvato: () => void;
+    onAnnulla: () => void;
+  }
+>(function AppartamentoForm({ appartamento, onSalvato, onAnnulla }, ref) {
   const [nome, setNome] = useState(appartamento?.nome ?? "");
   const [inverno, setInverno] = useState(appartamento?.inverno ?? false);
   const [estate, setEstate] = useState(appartamento?.estate ?? false);
@@ -52,6 +60,37 @@ export default function AppartamentoForm({
   const [note, setNote] = useState(appartamento?.note ?? "");
   const [errore, setErrore] = useState<string | null>(null);
   const [salvataggio, setSalvataggio] = useState(false);
+
+  const valoriIniziali = useRef({
+    nome: appartamento?.nome ?? "",
+    inverno: appartamento?.inverno ?? false,
+    estate: appartamento?.estate ?? false,
+    indirizzo: appartamento?.indirizzo ?? "",
+    tariffaOraria: appartamento?.tariffa_oraria != null ? String(appartamento.tariffa_oraria) : "",
+    prezzoAPulizia:
+      appartamento?.prezzo_a_pulizia != null ? String(appartamento.prezzo_a_pulizia) : "",
+    note: appartamento?.note ?? "",
+  }).current;
+
+  function modificato() {
+    return (
+      nome !== valoriIniziali.nome ||
+      inverno !== valoriIniziali.inverno ||
+      estate !== valoriIniziali.estate ||
+      indirizzo !== valoriIniziali.indirizzo ||
+      tariffaOraria !== valoriIniziali.tariffaOraria ||
+      prezzoAPulizia !== valoriIniziali.prezzoAPulizia ||
+      note !== valoriIniziali.note
+    );
+  }
+
+  function richiediChiusura() {
+    if (!modificato() || window.confirm("Hai delle modifiche non salvate. Vuoi chiudere senza salvare?")) {
+      onAnnulla();
+    }
+  }
+
+  useImperativeHandle(ref, () => ({ richiediChiusura }));
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,10 +129,23 @@ export default function AppartamentoForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card flex flex-col gap-4 p-4">
-      <h2 className="text-base font-semibold text-ink">
-        {appartamento ? "Modifica appartamento" : "Nuovo appartamento"}
-      </h2>
+    <form
+      onSubmit={handleSubmit}
+      className="glass-card flex max-h-[85vh] flex-col gap-4 overflow-y-auto p-4"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-ink">
+          {appartamento ? "Modifica appartamento" : "Nuovo appartamento"}
+        </h2>
+        <button
+          type="button"
+          onClick={richiediChiusura}
+          aria-label="Chiudi"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg text-ink-soft transition-colors hover:bg-white/50 hover:text-ink"
+        >
+          ✕
+        </button>
+      </div>
 
       <Campo label="Nome" htmlFor="nome">
         <input
@@ -178,7 +230,7 @@ export default function AppartamentoForm({
       <div className="flex gap-3">
         <button
           type="button"
-          onClick={onAnnulla}
+          onClick={richiediChiusura}
           className="h-12 flex-1 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Annulla
@@ -193,4 +245,6 @@ export default function AppartamentoForm({
       </div>
     </form>
   );
-}
+});
+
+export default AppartamentoForm;
