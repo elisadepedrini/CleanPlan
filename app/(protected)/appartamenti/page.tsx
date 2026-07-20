@@ -37,7 +37,7 @@ function AppartamentoCard({
         className="flex flex-col gap-2 transition-opacity hover:opacity-80"
       >
         <div className="flex items-center gap-3">
-          <span className="flex-1 text-base font-medium text-ink">
+          <span className="min-w-0 flex-1 truncate text-base font-medium text-ink">
             {appartamento.nome}
           </span>
         </div>
@@ -53,29 +53,29 @@ function AppartamentoCard({
         )}
       </Link>
 
-      <div className="mt-2 flex gap-3">
+      <div className="mt-2 flex flex-col gap-2">
         <button
           type="button"
           onClick={() => onModifica(appartamento)}
-          className="h-11 flex-1 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          className="h-11 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Modifica
         </button>
         <button
           type="button"
           onClick={() => onArchivia(appartamento)}
-          className="h-11 flex-1 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          className="h-11 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Archivia
         </button>
+        <button
+          type="button"
+          onClick={() => onElimina(appartamento)}
+          className="h-11 rounded-xl border border-red-300 bg-red-50 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"
+        >
+          Elimina
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => onElimina(appartamento)}
-        className="h-11 rounded-xl border border-red-300 bg-red-50 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"
-      >
-        Elimina
-      </button>
     </div>
   );
 }
@@ -95,7 +95,7 @@ function AppartamentoArchiviatoCard({
             className="h-4 w-4 shrink-0 rounded-full border border-ink/10"
             style={{ backgroundColor: appartamento.colore ?? "var(--accent)" }}
           />
-          <span className="flex-1 text-base font-medium text-ink-soft">
+          <span className="min-w-0 flex-1 truncate text-base font-medium text-ink-soft">
             {appartamento.nome}
           </span>
         </div>
@@ -139,7 +139,7 @@ function Gruppo({
       {appartamenti.length === 0 ? (
         <p className="text-sm text-ink-soft">Nessun appartamento.</p>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {appartamenti.map((a) => (
             <AppartamentoCard
               key={a.id}
@@ -303,7 +303,7 @@ export default function AppartamentiPage() {
                   Nessun appartamento archiviato.
                 </p>
               ) : (
-                <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {archiviati.map((a) => (
                     <AppartamentoArchiviatoCard
                       key={a.id}
