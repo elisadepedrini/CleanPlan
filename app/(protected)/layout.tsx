@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
+import NavBar from "@/components/NavBar";
 
 export default function ProtectedLayout({
   children,
@@ -13,28 +14,12 @@ export default function ProtectedLayout({
           <Link href="/" className="shrink-0 text-base font-semibold text-ink">
             Clean Plan
           </Link>
-          <Link
-            href="/appartamenti"
-            className="shrink-0 text-sm font-medium text-ink-soft hover:text-ink"
-          >
-            Appartamenti
-          </Link>
-          <Link
-            href="/soggiorni"
-            className="shrink-0 text-sm font-medium text-ink-soft hover:text-ink"
-          >
-            Soggiorni
-          </Link>
-          <Link
-            href="/statistiche"
-            className="shrink-0 text-sm font-medium text-ink-soft hover:text-ink"
-          >
-            Statistiche
-          </Link>
+          <NavBar variant="desktop" />
         </div>
         <LogoutButton />
       </header>
-      <main className="flex flex-1 flex-col">{children}</main>
+      <main className="flex flex-1 flex-col pb-24 sm:pb-0">{children}</main>
+      <NavBar variant="mobile" />
     </div>
   );
 }
