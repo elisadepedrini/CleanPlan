@@ -53,27 +53,33 @@ function AppartamentoCard({
         )}
       </Link>
 
-      <div className="mt-2 flex flex-col gap-2">
+      <div className="mt-2 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => onModifica(appartamento)}
-          className="h-11 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          aria-label="Modifica"
+          className="flex h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-ink/15 bg-white/40 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
         >
-          Modifica
+          <i className="bi bi-pencil text-sm" aria-hidden="true" />
+          <span className="hidden sm:inline">Modifica</span>
         </button>
         <button
           type="button"
           onClick={() => onArchivia(appartamento)}
-          className="h-11 rounded-xl border border-ink/15 bg-white/40 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          aria-label="Archivia"
+          className="flex h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-ink/15 bg-white/40 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
         >
-          Archivia
+          <i className="bi bi-archive text-sm" aria-hidden="true" />
+          <span className="hidden sm:inline">Archivia</span>
         </button>
         <button
           type="button"
           onClick={() => onElimina(appartamento)}
-          className="h-11 rounded-xl border border-red-300 bg-red-50 text-sm font-medium text-red-600 transition-colors hover:bg-red-100"
+          aria-label="Elimina"
+          className="flex h-10 flex-1 items-center justify-center gap-1 rounded-lg border border-red-300 bg-red-50 text-xs font-medium text-red-600 transition-colors hover:bg-red-100"
         >
-          Elimina
+          <i className="bi bi-trash text-sm" aria-hidden="true" />
+          <span className="hidden sm:inline">Elimina</span>
         </button>
       </div>
     </div>
