@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CleanPlan
 
-## Getting Started
+Web app mobile-first che aiuta una donna delle pulizie di case vacanza nella zona dell'Engadina / St. Moritz a organizzare il lavoro, sostituendo il calendario di carta.
 
-First, run the development server:
+> App per una sola utente, costruita per una persona reale. L'obiettivo è l'inserimento rapido dei dati (aggiungere un soggiorno richiede meno di 15 secondi) e un calendario che si riempie da solo.
+
+## Cosa fa
+
+- **Appartamenti** — gestiti in due stagioni (Inverno / Estate), con prezzo per appartamento (forfait o a ore). Si archiviano invece di eliminarli, per conservare lo storico.
+- **Soggiorni** — inserendo un soggiorno (check-in, check-out, ospiti), l'app crea **in automatico** la pulizia di check-out nel giorno giusto.
+- **Calendario mensile** — la home page, costruita dalla tabella delle pulizie: ogni giorno di lavoro mostra gli appartamenti da pulire; il giorno corrente è evidenziato.
+- **Pulizie manuali** — pulizie intermedie/extra aggiunte a mano, con ore e spunta "fatto".
+- **Statistiche** — ore al mese, pulizie al mese e stima dell'entrata mensile (CHF), con selettore dell'anno.
+
+## Stack tecnologico
+
+- **Next.js** (App Router) + **TypeScript**
+- **Supabase** — database PostgreSQL + autenticazione email/password, con Row Level Security
+- **Tailwind CSS** — mobile-first, interfaccia glassmorphism
+- **Recharts** — grafici
+- **Bootstrap Icons**, **Roboto** (via `next/font`)
+
+## Note di architettura
+
+- I giorni di lavoro non si inseriscono mai a mano: derivano dai soggiorni degli ospiti. Il calendario legge un'unica tabella `pulizie`, così le pulizie di check-out automatiche e quelle manuali vengono mostrate allo stesso modo.
+- Tutto l'accesso ai dati è protetto dalla Row Level Security di Supabase: solo l'utente autenticato può leggere o scrivere.
+
+## Avvio in locale
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Crea un file `.env.local` con i valori del tuo progetto Supabase:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SUPABASE_URL=url-del-tuo-progetto
+NEXT_PUBLIC_SUPABASE_ANON_KEY=la-tua-anon-key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Lo schema del database è in `pulizie.sql` (da eseguire nell'SQL editor di Supabase).
 
-## Learn More
+## Stato
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Costruita a fasi, completa nelle funzionalità. Lingua dell'interfaccia: italiano.
